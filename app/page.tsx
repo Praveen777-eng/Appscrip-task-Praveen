@@ -3,17 +3,17 @@ import ProductGrid from './components/ProductGrid'
 import Footer from './components/Footer'
 import { Product } from './lib/types';
 
-// Server-side data fetching
+// Server-side data fetching with ISR (recommended)
 async function getProducts(): Promise<Product[]> {
   try {
     const res = await fetch('https://fakestoreapi.com/products', {
-      cache: 'no-store', // SSR - fetch on every request
+      next: { revalidate: 60 } // revalidate every 60 seconds
     });
-    
+
     if (!res.ok) {
       throw new Error('Failed to fetch products');
     }
-    
+
     return res.json();
   } catch (error) {
     console.error('Error fetching products:', error);
